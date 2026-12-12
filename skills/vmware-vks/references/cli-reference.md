@@ -55,6 +55,9 @@ vmware-vks namespace update <name> \
 
 # Delete Namespace (rejects if TKC clusters exist inside)
 vmware-vks namespace delete <name> [--target <name>]
+# Shows a dry-run preview, then asks you to type the namespace name back.
+# There is no flag to skip the confirmation, and a non-interactive stdin
+# (no TTY) aborts without deleting anything.
 
 # List available VM classes for TKC nodes (ID / CPU / Memory (MB) / GPU)
 vmware-vks namespace vm-classes [--target <name>]
@@ -87,7 +90,7 @@ vmware-vks tkc scale <cluster-name> -n <namespace> \
 vmware-vks tkc upgrade <cluster-name> -n <namespace> \
   --version <k8s-ver> [--target <name>]
 
-# Delete TKC cluster (rejects if workloads running, use --force to override)
+# Delete TKC cluster (rejects if workloads running; --skip-workload-check overrides that guard)
 vmware-vks tkc delete <cluster-name> -n <namespace> \
   [--skip-workload-check] [--target <name>]
 # Asks you to type the cluster name back before it deletes. No bypass flag;

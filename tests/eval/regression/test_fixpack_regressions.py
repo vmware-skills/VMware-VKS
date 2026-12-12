@@ -424,14 +424,14 @@ def test_tkc_delete_flag_renamed_to_skip_workload_check():
     assert "--force" not in result.output
 
 
-def test_namespace_delete_keeps_force_for_prompt_skip():
+def test_namespace_delete_has_no_confirmation_skip_flag():
     from typer.testing import CliRunner
     from vmware_vks.cli import app
 
     runner = CliRunner()
     result = runner.invoke(app, ["namespace", "delete", "--help"])
     assert result.exit_code == 0
-    assert "--force" in result.output
+    assert "--force" not in result.output
 
 
 # ---------------------------------------------------------------------------

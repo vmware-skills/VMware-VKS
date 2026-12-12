@@ -241,7 +241,23 @@ def _audit_cli(
         print(f"Warning: audit log write failed: {e}", file=sys.stderr)
 
 
+def _stdin_is_interactive() -> bool:
+    """True only when the confirmation prompt can actually reach a human."""
+    return bool(getattr(sys.stdin, "isatty", lambda: False)())
+
+
 def _double_confirm(resource: str, resource_type: str = "resource") -> bool:
+    # Fail closed: with no TTY there is no human to type the name back, and
+    # defaulting to "yes" here would silently turn every destructive CLI
+    # command into an unattended delete. There is deliberately no flag that
+    # skips this prompt (see tests/test_no_destructive_ops.py).
+    if not _stdin_is_interactive():
+        console.print(
+            "[red]Refusing to delete without interactive confirmation: stdin is "
+            "not a TTY. Re-run from an interactive terminal and type the name "
+            "back to confirm.[/red]"
+        )
+        raise typer.Exit(1)
     console.print(
         f"[red]WARNING: You are about to delete {resource_type} '{resource}'.[/red]"
     )
@@ -500,10 +516,12 @@ def namespace_update(
 @guarded("delete_namespace", risk_level="high")
 def namespace_delete(
     name: str = typer.Argument(...),
-    force: bool = typer.Option(False, "--force", help="Skip interactive confirm"),
     target: Optional[str] = typer.Option(None, "-t", "--target"),
 ):
-    """Delete a vSphere Namespace (rejects if TKC clusters exist inside)."""
+    """Delete a vSphere Namespace (rejects if TKC clusters exist inside).
+
+    Always asks you to type the namespace name back; there is no bypass flag.
+    """
     import json
 
     from vmware_vks.ops.namespace import delete_namespace
@@ -513,10 +531,9 @@ def namespace_delete(
     dry = delete_namespace(si, name, confirmed=True, dry_run=True)
     console.print_json(json.dumps(dry))
 
-    if not force:
-        if not _double_confirm(name, "namespace"):
-            console.print("[yellow]Aborted.[/yellow]")
-            raise typer.Exit(1)
+    if not _double_confirm(name, "namespace"):
+        console.print("[yellow]Aborted.[/yellow]")
+        raise typer.Exit(1)
 
     try:
         result = delete_namespace(si, name, confirmed=True, dry_run=False)
