@@ -2,6 +2,8 @@
 
 Remove namespace deletion confirmation bypass; refuse noninteractive destructive CLI execution and retain previews.
 
+Requires vmware-policy>=1.26.0 so installation uses the validated shared contracts.
+
 Validation details and remaining device/SDK limits are retained in the following entries. Local synthetic checks do not establish new live backend compatibility.
 
 ## v3.7.2 (2026-11-11) — Read 9.1 Supervisor version through the supported upgrades API
