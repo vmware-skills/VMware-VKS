@@ -1,3 +1,9 @@
+## v3.8.0 (2026-12-13)
+
+Remove namespace deletion confirmation bypass; refuse noninteractive destructive CLI execution and retain previews.
+
+Validation details and remaining device/SDK limits are retained in the following entries. Local synthetic checks do not establish new live backend compatibility.
+
 ## v3.7.2 (2026-11-11) — Read 9.1 Supervisor version through the supported upgrades API
 
 On vCenter 9.1+, resolve a compute cluster through Supervisor summaries and topology, then read its version from software/supervisors/upgrades. Do not substitute a compute MoRef for a Supervisor ID or fall back through the retired software/clusters endpoint. Missing/ambiguous/denied evidence remains unknown. Existing cluster health reads and pre-9.1 behavior are retained. Supervisor lookup is bounded to 20 entries; positive 9.1 appliance validation remains unavailable.
