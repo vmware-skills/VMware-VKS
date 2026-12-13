@@ -1654,6 +1654,22 @@ This release tracks vmware-pilot v1.5.17 (new `investigate_alert` template + `re
 
 # Release Notes
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Released 3.8.0: removed namespace delete --force as a confirmation bypass; destructive CLI execution requires an interactive terminal and a typed resource name.
+- Workload-check bypass and human confirmation are distinct: --skip-workload-check still cannot skip the confirmation.
+- Local regression and package checks passed. No new live Supervisor/TKC deletion was performed.
+
+### 中文
+
+- 发布 3.8.0：移除 namespace delete --force 确认旁路；破坏性 CLI 操作必须在交互终端中回输资源名称。
+- 工作负载检查与人工确认分开：--skip-workload-check 仍不能跳过确认。
+- 本地回归与安装包检查通过，未新增真实 Supervisor/TKC 删除操作。
+<!-- weekly-highlights:2026-12-07:end -->
+
 ## v1.4.5 — 2026-04-03
 
 - **Security**: bump pygments 2.19.2 → 2.20.0 (fix ReDoS CVE in GUID matching regex)

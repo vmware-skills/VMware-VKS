@@ -2,6 +2,18 @@
 
 # VMware-VKS
 
+<!-- weekly-highlights:2026-12-07:start -->
+## 本周更新 — 2026 年 12 月 7–13 日
+
+以下区分截至本次更新时的主线改动与已发布内容。
+
+- 发布 3.8.0：移除 namespace delete --force 确认旁路；破坏性 CLI 操作必须在交互终端中回输资源名称。
+- 工作负载检查与人工确认分开：--skip-workload-check 仍不能跳过确认。
+- 本地回归与安装包检查通过，未新增真实 Supervisor/TKC 删除操作。
+
+详见[发布说明](RELEASE_NOTES.md)。
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 基于实际发现的 API 处理 Supervisor 与 VKS Kubernetes 生命周期。

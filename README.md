@@ -2,6 +2,18 @@
 
 # VMware-VKS
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Released 3.8.0: removed namespace delete --force as a confirmation bypass; destructive CLI execution requires an interactive terminal and a typed resource name.
+- Workload-check bypass and human confirmation are distinct: --skip-workload-check still cannot skip the confirmation.
+- Local regression and package checks passed. No new live Supervisor/TKC deletion was performed.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 Work with Supervisor and VKS Kubernetes lifecycle using discovered APIs.
