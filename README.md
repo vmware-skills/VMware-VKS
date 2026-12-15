@@ -77,3 +77,5 @@ Part of [VMware Skills](https://github.com/vmware-skills/marketplace): 15 skills
 <a id="readme-license"></a>
 
 [Issues and feedback](https://github.com/vmware-skills/VMware-VKS/issues) · [MIT](https://github.com/vmware-skills/VMware-VKS/blob/main/LICENSE)
+
+Testing: [local tests and validation boundaries](TESTING.md).
