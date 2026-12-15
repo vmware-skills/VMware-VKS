@@ -77,3 +77,5 @@ Agent 宿主安装见本模块的[配置指南](https://github.com/vmware-skills
 <a id="readme-license"></a>
 
 [问题与反馈](https://github.com/vmware-skills/VMware-VKS/issues) · [MIT](https://github.com/vmware-skills/VMware-VKS/blob/main/LICENSE)
+
+测试：[本地测试与验收边界](TESTING-CN.md)。
