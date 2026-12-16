@@ -164,15 +164,11 @@ def _login(
             raise VksApiError(
                 f"Supervisor login failed. {connection_failure_message(e, target_name)}"
             ) from e
-        where = f" for target '{target_name}'" if target_name else ""
         raise VksApiError(
-            f"Supervisor login failed: cannot reach the Supervisor login address "
-            f"(the {login_source}){where} ({type(e).__name__}). This is the "
-            f"Supervisor, not vCenter — 'vmware-vks check' tests vCenter only. If the "
-            f"Supervisor address is not reachable from this machine, set "
-            f"supervisor_host for this target in ~/.vmware-vks/config.yaml. If its "
-            f"certificate is not trusted here (e.g. signed by the vCenter VMCA), add "
-            f"that CA to the trust store; verify_ssl: false is for isolated labs only."
+            f"Supervisor login failed ({type(e).__name__}; {login_source}). Set "
+            "supervisor_host in ~/.vmware-vks/config.yaml to a reachable address. "
+            "For TLS errors, trust its CA; verify_ssl: false is for isolated labs "
+            "only. Retest: vmware-vks preflight-auth."
         ) from e
 
     token = data.get("session_id") if isinstance(data, dict) else None
@@ -224,10 +220,9 @@ def _parse_address(value: str, source: str) -> tuple[str, int | None]:
     ):
         raise VksApiError(
             f"The Supervisor address from the {source} is not a usable host "
-            f"(expected an address such as 10.0.0.5, sup.example.com, "
-            f"sup.example.com:6443 or [fd00::5]; write an internationalised name "
-            f"in its xn-- form). Set supervisor_host for this target in "
-            f"config.yaml, or run get_supervisor_status to see what vCenter publishes."
+            "— set supervisor_host in config.yaml (e.g. sup.example.com:6443 or "
+            "[fd00::5]; use xn-- for IDNs), or run get_supervisor_status to inspect "
+            "vCenter's address."
         )
     return hostname, port
 

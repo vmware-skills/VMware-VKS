@@ -8,6 +8,9 @@ Validation details and remaining device/SDK limits are retained in the following
 
 ## Unreleased
 
+- Shorten Supervisor connection and invalid-address guidance so the 300-character error output retains the address, CA trust and retry steps.
+- 缩短 Supervisor 连接失败及无效地址提示，使 300 字符错误输出完整保留地址配置、CA 信任与重试步骤。
+
 - Prepare the bounded session-cleanup worker before stop signals are installed; a stop while the main thread holds Python's thread registry lock still runs atexit callbacks. Keep the existing 5-second cleanup deadline and add a deterministic lock-held regression.
 - 提前准备会话清理线程，避免停止信号打断线程登记临界区时无法运行退出回调；保持原 5 秒清理期限，并补充确定性回归。
 

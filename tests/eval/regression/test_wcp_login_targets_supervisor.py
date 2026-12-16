@@ -329,3 +329,34 @@ def test_a_bad_supervisor_host_is_one_teaching_error_on_both_paths(si_for, bad):
 )
 def test_real_world_hostnames_are_accepted(value, expected):
     assert wcp_login._host_only(value, "test") == expected
+
+
+@pytest.mark.parametrize("source", [wcp_login.SOURCE_CONFIG, wcp_login.SOURCE_PUBLISHED])
+@pytest.mark.parametrize("target", ["lab", "target-" + "x" * 400])
+def test_transport_remedy_survives_real_error_envelope(source, target):
+    import urllib.error
+    from vmware_vks.errors import VksApiError
+    from vmware_vks.mcp_server.server import _tool_error
+
+    with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("synthetic TLS failure")):
+        with pytest.raises(VksApiError) as caught:
+            wcp_login._login("sup.example.com", "synthetic-user", "pw", True, target, source)
+    delivered = _tool_error(caught.value)["error"]
+    assert len(str(caught.value)) <= 300
+    assert len(delivered) <= 300
+    for remedy in ("supervisor_host", "config.yaml", "CA", "isolated labs", "preflight-auth"):
+        assert remedy in delivered
+
+
+@pytest.mark.parametrize("source", [wcp_login.SOURCE_CONFIG, wcp_login.SOURCE_PUBLISHED])
+def test_address_remedy_survives_real_error_envelope(source):
+    from vmware_vks.errors import VksApiError
+    from vmware_vks.mcp_server.server import _tool_error
+
+    with pytest.raises(VksApiError) as caught:
+        wcp_login.supervisor_address("a..b", source)
+    delivered = _tool_error(caught.value)["error"]
+    assert len(str(caught.value)) <= 300
+    assert len(delivered) <= 300
+    for remedy in ("supervisor_host", "config.yaml", "get_supervisor_status", "xn--"):
+        assert remedy in delivered
