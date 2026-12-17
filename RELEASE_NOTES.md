@@ -1,3 +1,8 @@
+## Unreleased
+
+- Preserve reported Cluster condition reason, transition time and generation metadata in get_tkc_cluster; missing values remain unknown.
+- get_tkc_cluster保留条件原因、转换时间和generation元数据；缺失值保持未知。
+
 ## v3.8.0 (2026-12-13)
 
 Remove namespace deletion confirmation bypass; refuse noninteractive destructive CLI execution and retain previews.

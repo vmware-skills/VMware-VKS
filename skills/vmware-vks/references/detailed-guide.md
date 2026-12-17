@@ -585,3 +585,7 @@ not lab verified. See [schema boundaries](../../../skills/vmware-vks/references/
 MCP safety annotations are client hints, not enforced prompts or proof of
 independent human approval. Use the tool's actual preview/confirm contract and
 existing Policy/RBAC controls. Read-only inventory may still be sensitive.
+
+## Reported upgrade conditions
+
+get_tkc_cluster retains condition reason, last_transition_time and observed_generation, plus metadata_generation/status_observed_generation. The [official readiness reference](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-consumption/latest/managing-vsphere-kuberenetes-service-clusters-and-workloads/operating-tkg-service-clusters/check-tkg-cluster-readiness-using-kubectl.html) identifies SystemChecksSucceeded and UpdatesAvailable. Missing/stale metadata leaves current upgrade eligibility unknown; Available alone does not establish add-on/workload readiness. This is a read projection over the discovered served API, with no new upgrade action or authentication path. Real VKS3.8 acceptance remains open.
