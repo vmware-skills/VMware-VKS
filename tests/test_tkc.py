@@ -179,3 +179,49 @@ def test_tkc_op_resolves_supervisor_endpoint_once(monkeypatch):
         "/vcenter/namespace-management/clusters",
         "/vcenter/namespace-management/clusters/domain-c1",
     ]
+
+
+def test_get_cluster_retains_reported_upgrade_condition_metadata(monkeypatch):
+    from vmware_vks.ops import tkc
+
+    api = MagicMock()
+    api.get_namespaced_custom_object.return_value = {
+        "metadata": {"generation": 9},
+        "status": {
+            "observedGeneration": 8,
+            "conditions": [
+                {
+                    "type": "SystemChecksSucceeded",
+                    "status": "False",
+                    "reason": "PodDisruptionBudgetBlocked",
+                    "message": "drain blocked",
+                    "lastTransitionTime": "2026-12-17T00:00:00Z",
+                    "observedGeneration": 8,
+                },
+                {"type": "UpdatesAvailable", "status": "True", "message": "v1.37.1"},
+            ],
+        },
+    }
+    monkeypatch.setattr(tkc, "_resolve_tkc_version", lambda *a: "v1beta2")
+    monkeypatch.setattr(tkc, "_get_custom_objects_api", lambda *a: api)
+    result = tkc.get_tkc_cluster(object(), "app", "dev")
+    assert (
+        result["metadata_generation"] == 9 and result["status_observed_generation"] == 8
+    )
+    condition = result["conditions"][0]
+    assert condition["reason"] == "PodDisruptionBudgetBlocked"
+    assert condition["observed_generation"] == 8
+    assert condition["last_transition_time"] == "2026-12-17T00:00:00Z"
+    assert result["conditions"][1]["observed_generation"] is None
+    assert result["conditions"][1]["reason"] is None
+    assert result["infrastructure_ready"] is None
+
+
+@pytest.mark.parametrize(
+    "value,expected",
+    [(None, None), (True, None), (0, None), (-1, None), ("9", None), (9, 9)],
+)
+def test_reported_generation_requires_an_observed_positive_integer(value, expected):
+    from vmware_vks.ops.cluster_status import reported_generation
+
+    assert reported_generation(value) == expected

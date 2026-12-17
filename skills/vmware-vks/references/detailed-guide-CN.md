@@ -556,3 +556,7 @@ Cluster API 创建支持在实际提供的 v1beta1 / v1beta2 接口中显式指�
 
 MCP 安全标注是客户端提示，不是强制弹窗，也不能证明独立的人类审批。应以工具
 实际的预览/确认契约及既有 Policy/RBAC 为准；只读库存也可能包含敏感信息。
+
+## 已报告的升级条件
+
+get_tkc_cluster保留reason/last_transition_time/observed_generation，并返回metadata_generation/status_observed_generation。官方readiness文档列SystemChecksSucceeded/UpdatesAvailable；缺失或陈旧元数据时，当前升级资格未知，Available单项缺插件/工作负载就绪证明。这是已发现served API的读取投影，未增加升级动作或认证路径；VKS3.8真机验收仍待完成。

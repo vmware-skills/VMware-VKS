@@ -63,6 +63,10 @@ def register_tools(mcp, runtime):
         create_tkc_cluster, scale_tkc_cluster or upgrade_tkc_cluster to watch an
         async change land.
 
+        Condition records retain reason, transition time and observed generation; compare
+        them with metadata_generation/status_observed_generation. Missing metadata is
+        unknown. These reported facts do not establish complete upgrade eligibility.
+
         Args:
             name: Cluster name (via list_tkc_clusters).
             namespace: Namespace holding it.

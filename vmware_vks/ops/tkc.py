@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 from vmware_policy import paginated, sanitize
 
 from vmware_vks.errors import VksApiError, VksError, VksSafetyError, cause_summary
-from vmware_vks.ops.cluster_status import readiness
+from vmware_vks.ops.cluster_status import readiness, reported_generation
 
 _log = logging.getLogger("vmware-vks.ops.tkc")
 
@@ -297,6 +297,9 @@ def get_tkc_cluster(si: ServiceInstance, name: str, namespace: str) -> dict:
         conditions = [
             {
                 "type": sanitize(c.get("type", "")),
+                "reason": sanitize(c["reason"], max_len=500) if isinstance(c.get("reason"), str) else None,
+                "last_transition_time": sanitize(c["lastTransitionTime"], max_len=100) if isinstance(c.get("lastTransitionTime"), str) else None,
+                "observed_generation": reported_generation(c.get("observedGeneration")),
                 "status": c.get("status", ""),
                 "message": sanitize(c.get("message", ""), max_len=500),
             }
@@ -330,6 +333,9 @@ def get_tkc_cluster(si: ServiceInstance, name: str, namespace: str) -> dict:
             "worker_pools": worker_pools,
             "worker_replica_total": worker_replica_total,
             "conditions": conditions,
+            "served_version": version,
+            "metadata_generation": reported_generation((raw.get("metadata") or {}).get("generation")),
+            "status_observed_generation": reported_generation(status.get("observedGeneration")),
             "infrastructure_ready": readiness(status, "InfrastructureReady", "infrastructureReady"),
             "control_plane_ready": readiness(status, "ControlPlaneAvailable", "controlPlaneReady"),
         }
