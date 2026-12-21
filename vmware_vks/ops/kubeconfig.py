@@ -101,13 +101,10 @@ def get_tkc_kubeconfig_str(si: ServiceInstance, cluster_name: str, namespace: st
     platform_version = si.content.about.version
     if isinstance(platform_version, str) and re.fullmatch(r"9(?:\.[0-9]+)*", platform_version):
         raise VksApiError(
-            "Guest kubeconfig export is unavailable on vCenter 9.x: this "
-            "implementation cannot obtain a guest-cluster credential and the "
-            "Supervisor token is rejected by the guest API. Use the official "
-            "kubectl vsphere login flow with --server <supervisor> "
+            "vCenter 9.x: Supervisor token cannot authenticate guest; no kubeconfig "
+            "generated. Use kubectl vsphere login --server <supervisor> "
             "--vsphere-username <user> --tanzu-kubernetes-cluster-name <cluster> "
-            "--tanzu-kubernetes-cluster-namespace <namespace>. "
-            "No kubeconfig was generated."
+            "--tanzu-kubernetes-cluster-namespace <namespace>."
         )
     import yaml as _yaml
     return _yaml.dump(build_tkc_kubeconfig(si, cluster_name, namespace))

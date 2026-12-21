@@ -53,3 +53,24 @@ def test_nine_supervisor_export_still_delegates():
     ) as get:
         assert get_supervisor_kubeconfig_str(si, "ns") == "supervisor-config"
     get.assert_called_once_with(si, "ns")
+
+
+def test_mcp_refusal_preserves_complete_guest_login_guidance(tmp_path):
+    from vmware_vks.mcp_server import server
+
+    destination = tmp_path / "existing-config"
+    destination.write_text("keep-existing", encoding="utf-8")
+    with (
+        patch.object(server, "_get_si", return_value=_si("9.1.2")),
+        patch("vmware_vks.ops.kubeconfig.build_tkc_kubeconfig") as build,
+    ):
+        result = server.issue_tkc_kubeconfig(
+            name="guest", namespace="ns", target="lab", output_path=str(destination)
+        )
+    error = result["error"]
+    assert "kubectl vsphere login" in error
+    assert "--tanzu-kubernetes-cluster-name <cluster>" in error
+    assert "--tanzu-kubernetes-cluster-namespace <namespace>" in error
+    assert len(error) <= 300
+    build.assert_not_called()
+    assert destination.read_text(encoding="utf-8") == "keep-existing"
