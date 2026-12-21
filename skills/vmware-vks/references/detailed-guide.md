@@ -277,6 +277,12 @@ cluster total.
 | `get_harbor_info` | Embedded Harbor registry info (id, cluster, version, URL, health, storage used) | Read |
 | `list_namespace_storage_usage` | PVC list and capacity stats | Read |
 
+When the Harbor API reports that embedded image registry support was removed in
+vSphere 9, `get_harbor_info` preserves that error and points to Harbor as a
+Supervisor Service via the supervisorservices vAPI. A generic HTTP 500 alone
+does not establish feature removal.
+
+
 **VCF 9.1 TKC access:** In one live 9.1 report, `issue_tkc_kubeconfig` put a Supervisor JWT into the guest kubeconfig and the TKC API rejected it with 401. Treat the generated file as unverified for guest access; test it against the guest API before use. See [issue #27](https://github.com/vmware-skills/VMware-VKS/issues/27). Supervisor-scoped TKC reads are unaffected in that report.
 
 #### VM Service (vm-operator)
