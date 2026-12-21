@@ -73,4 +73,14 @@ def get_harbor_info(si: ServiceInstance) -> dict:
             registries.append({**base, **_enrich_registry(si, r.get("registry"))})
         return {"registries": registries}
     except Exception as e:
-        return {"error": str(e), "hint": "Harbor may not be enabled on this Supervisor"}
+        error = str(e)
+        if "Image registry support is removed as of vSphere " in error:
+            return {
+                "error": error,
+                "hint": (
+                    "Embedded image registry support was removed. Use Harbor as a "
+                    "Supervisor Service through the "
+                    "com.vmware.vcenter.namespacemanagement.supervisorservices vAPI."
+                ),
+            }
+        return {"error": error, "hint": "Harbor may not be enabled on this Supervisor"}

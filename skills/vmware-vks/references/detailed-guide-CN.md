@@ -264,6 +264,11 @@ vmware-vks-mcp
 | `get_harbor_info` | 内置 Harbor 仓库信息（ID、集群、版本、URL、健康状态、已用存储） | 只读 |
 | `list_namespace_storage_usage` | PVC 列表和容量统计 | 只读 |
 
+Harbor API明确报告vSphere 9已移除内置镜像仓库支持时，get_harbor_info保留原错误，
+并指向通过supervisorservices vAPI使用Harbor Supervisor Service。单独的HTTP 500
+仍按普通错误处理。
+
+
 **VCF 9.1 TKC 访问：** 一份 9.1 真机报告显示，`issue_tkc_kubeconfig` 将 Supervisor JWT 写入 guest kubeconfig 后，TKC API 返回 401。生成文件不代表 guest 访问已验证；使用前请向 guest API 实测。见 [issue #27](https://github.com/vmware-skills/VMware-VKS/issues/27)。该报告中的 Supervisor 范围 TKC 读取不受影响。
 
 #### VM Service（vm-operator）
