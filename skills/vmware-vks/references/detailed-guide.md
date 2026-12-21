@@ -283,7 +283,7 @@ Supervisor Service via the supervisorservices vAPI. A generic HTTP 500 alone
 does not establish feature removal.
 
 
-**VCF 9.1 TKC access:** In one live 9.1 report, `issue_tkc_kubeconfig` put a Supervisor JWT into the guest kubeconfig and the TKC API rejected it with 401. Treat the generated file as unverified for guest access; test it against the guest API before use. See [issue #27](https://github.com/vmware-skills/VMware-VKS/issues/27). Supervisor-scoped TKC reads are unaffected in that report.
+**vCenter 9.x guest export:** When the connected vCenter reports a numeric 9.x version, `issue_tkc_kubeconfig` / `kubeconfig get` fail before building or writing a guest kubeconfig: this implementation has only a Supervisor JWT, which the reported guest API rejected with 401. Use the official `kubectl vsphere login` flow with the Supervisor address, guest cluster name and namespace (see [Broadcom login example](https://knowledge.broadcom.com/external/article/397756/vsphere-kubernetes-kubectl-vsphere-login.html)). Supervisor export and Supervisor-scoped reads retain their existing paths. Other or unrecognized version strings retain the existing export path; guest compatibility for them remains unverified. Guest credential integration remains tracked in [issue #27](https://github.com/vmware-skills/VMware-VKS/issues/27).
 
 #### VM Service (vm-operator)
 
