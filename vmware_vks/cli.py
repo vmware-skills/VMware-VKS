@@ -748,6 +748,8 @@ def harbor_info(
     si = _get_si(target)
     result = get_harbor_info(si)
     console.print_json(json.dumps(result))
+    if "error" in result:
+        raise typer.Exit(1)
 
 
 # ---------------------------------------------------------------------------

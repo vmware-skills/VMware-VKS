@@ -56,3 +56,52 @@ def test_get_harbor_info_not_configured():
     assert "error" in result
     assert "404" in result["error"]
     assert "hint" in result
+
+
+@pytest.mark.parametrize(
+    "payload,expected_exit",
+    [
+        ({"error": "registry removed", "hint": "Use Supervisor Services"}, 1),
+        ({"error": "404 Not Found", "hint": "Harbor may not be enabled"}, 1),
+        ({"registries": []}, 0),
+    ],
+)
+def test_harbor_cli_exit_matches_reported_result(payload, expected_exit):
+    import json
+    from typer.testing import CliRunner
+    from vmware_vks.cli import app
+
+    with patch("vmware_vks.cli._get_si", return_value=_mock_si()), patch(
+        "vmware_vks.ops.harbor.get_harbor_info", return_value=payload
+    ):
+        result = CliRunner().invoke(app, ["harbor"])
+    assert json.loads(result.stdout) == payload
+    assert result.exit_code == expected_exit
+
+
+def test_removed_registry_cli_preserves_guidance_and_records_failed_audit(tmp_path, monkeypatch):
+    import json
+    import sqlite3
+    from typer.testing import CliRunner
+    from vmware_policy.audit import reset_engine
+    from vmware_vks.cli import app
+
+    monkeypatch.setenv("OPS_HOME", str(tmp_path))
+    reset_engine()
+    message = "Image registry support is removed as of vSphere 9.0.0.0."
+    try:
+        with patch("vmware_vks.cli._get_si", return_value=_mock_si()), patch(
+            "vmware_vks.ops.harbor._rest_get", side_effect=RuntimeError(message)
+        ):
+            result = CliRunner().invoke(app, ["harbor"])
+        assert result.exit_code == 1
+        payload = json.loads(result.stdout)
+        assert payload["error"] == message
+        assert "com.vmware.vcenter.namespacemanagement.supervisorservices" in payload["hint"]
+        with sqlite3.connect(tmp_path / "audit.db") as db:
+            rows = db.execute(
+                "SELECT status FROM audit_log WHERE tool = 'get_harbor_info'"
+            ).fetchall()
+        assert rows == [("error",)]
+    finally:
+        reset_engine()
