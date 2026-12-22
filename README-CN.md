@@ -79,3 +79,7 @@ Agent 宿主安装见本模块的[配置指南](https://github.com/vmware-skills
 [问题与反馈](https://github.com/vmware-skills/VMware-VKS/issues) · [MIT](https://github.com/vmware-skills/VMware-VKS/blob/main/LICENSE)
 
 测试：[本地测试与验收边界](TESTING-CN.md)。
+
+### Harbor 退出码与诊断范围
+
+`vmware-vks harbor`保留原JSON输出；含`error`时退出1，成功列表（包括空列表）退出0。内置registry API已移除时按返回的Supervisor Services指引处理。`doctor`检查每个已配置目标的VKS就绪状态：vCenter连接成功但没有运行中的Supervisor时，WCP检查仍失败。请配置计划用于VKS的目标，并按需启用Workload Management。

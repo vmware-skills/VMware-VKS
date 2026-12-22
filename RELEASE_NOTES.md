@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Harbor CLI exits 1 for an error JSON and preserves successful lists; clarify all-target VKS readiness checks.
+- Harbor CLI错误JSON退出1，成功列表保持原行为；明确doctor检查全部已配置目标的VKS就绪状态。
+
 - Preserve reported Cluster condition reason, transition time and generation metadata in get_tkc_cluster; missing values remain unknown.
 - get_tkc_cluster保留条件原因、转换时间和generation元数据；缺失值保持未知。
 
