@@ -127,6 +127,10 @@ vmware-vks harbor [--target <name>]
 vmware-vks storage -n <namespace> [--target <name>]
 ```
 
+Harbor prints the existing JSON and exits 1 when it contains an `error`; a successful registry list, including an empty list, exits 0. On the removed embedded-registry API, follow the returned Supervisor Services guidance.
+
+`doctor` checks VKS readiness of every configured target. A target with no running Supervisor fails its WCP readiness check, even when vCenter connectivity succeeds. This does not establish a vCenter connectivity failure; configure targets intended for VKS and enable Workload Management where required.
+
 ## Interactive TKC Creation
 
 When parameters are missing, the CLI guides interactively:
