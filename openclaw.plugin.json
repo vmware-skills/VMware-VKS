@@ -11,7 +11,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "vmware-vks==3.8.0",
+        "vmware-vks==3.8.1",
         "vmware-vks-mcp"
       ]
     }
