@@ -1,3 +1,11 @@
+## v3.8.1 (2026-12-23) — Refuse unsupported9.x guest exports
+
+- Refuse the confirmed vCenter9.x guest kubeconfig path before building/writing an unusable Supervisor-token configuration; return complete official guest-name/namespace login guidance through CLI/MCP.
+- Include merged Harbor error exit handling, bounded error guidance, condition provenance and signal-cleanup regression fixes.
+- Independent source/installed identity and original CLI/MCP/audit replay cover guest refusal/file preservation and Supervisor export/read success. Guest credential exchange, CA/role/expiry matrices, full CR/schema/upgrade paths and8.x Supervisor comparison remain pending. The original intermittent TERM regression failure remains recorded with root cause unknown.
+
+中文：在生成无效guest配置前明确拒绝已确认的9.x路径，CLI/MCP返回完整官方登录参数；包含已合并Harbor退出码、错误提示、条件来源及信号清理修复。独立原始轨迹验证guest拒绝/文件不变与Supervisor读取成功。guest真实凭据、CA/角色/过期、完整CR/schema/升级与8.x对照仍待验；原TERM间歇失败保留待定位。
+
 ## Unreleased
 
 - Harbor CLI exits 1 for an error JSON and preserves successful lists; clarify all-target VKS readiness checks.
