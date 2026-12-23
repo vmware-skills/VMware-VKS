@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -95,6 +96,16 @@ def get_tkc_kubeconfig_str(si: ServiceInstance, cluster_name: str, namespace: st
     Used when the kubeconfig must be exported to a user-chosen path or
     displayed. For in-process use, prefer build_tkc_kubeconfig.
     """
+    # This export has only a Supervisor JWT, not a 9.x guest credential.
+    # Match the vCenter version exactly; do not infer it from a cluster version.
+    platform_version = si.content.about.version
+    if isinstance(platform_version, str) and re.fullmatch(r"9(?:\.[0-9]+)*", platform_version):
+        raise VksApiError(
+            "vCenter 9.x: Supervisor token cannot authenticate guest; no kubeconfig "
+            "generated. Use kubectl vsphere login --server <supervisor> "
+            "--vsphere-username <user> --tanzu-kubernetes-cluster-name <cluster> "
+            "--tanzu-kubernetes-cluster-namespace <namespace>."
+        )
     import yaml as _yaml
     return _yaml.dump(build_tkc_kubeconfig(si, cluster_name, namespace))
 

@@ -269,7 +269,7 @@ Harbor API明确报告vSphere 9已移除内置镜像仓库支持时，get_harbor
 仍按普通错误处理。
 
 
-**VCF 9.1 TKC 访问：** 一份 9.1 真机报告显示，`issue_tkc_kubeconfig` 将 Supervisor JWT 写入 guest kubeconfig 后，TKC API 返回 401。生成文件不代表 guest 访问已验证；使用前请向 guest API 实测。见 [issue #27](https://github.com/vmware-skills/VMware-VKS/issues/27)。该报告中的 Supervisor 范围 TKC 读取不受影响。
+**vCenter 9.x guest 导出：** 连接的 vCenter 返回数值形式的 9.x 版本时，`issue_tkc_kubeconfig` / `kubeconfig get` 会在构建或写入 guest kubeconfig 前报错：当前实现只有 Supervisor JWT，回传的 guest API 使用该令牌时返回 401。请使用官方 `kubectl vsphere login` 流程，指定 Supervisor 地址、guest 集群名称和 namespace（见 [Broadcom 登录示例](https://knowledge.broadcom.com/external/article/397756/vsphere-kubernetes-kubectl-vsphere-login.html)）。Supervisor 导出和 Supervisor 范围读取沿用现有路径。其它版本或无法识别的版本字符串沿用原导出路径，其 guest 兼容性仍待验证。guest 凭据适配继续由 [issue #27](https://github.com/vmware-skills/VMware-VKS/issues/27) 跟踪。
 
 #### VM Service（vm-operator）
 
