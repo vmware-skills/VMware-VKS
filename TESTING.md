@@ -32,3 +32,5 @@ Conversation/model evaluation is also separate from `pytest`; local mocks do not
 CI runs the local regression contract; it does not certify lab/UAT. See [中文说明](TESTING-CN.md).
 
 Capability output defaults to a temporary run directory. Set `VMWARE_CAPABILITY_OUTPUT=/absolute/path/scores.json` to retain it. Tracked baseline scores are never implicitly rewritten.
+
+For the retained intermittent TERM20s failure, the optional [POSIX diagnostic entry](docs/term-timeout-diagnostic.md) captures a child stack on the next otherwise-needed full run. It preserves the deadline; no repetition loop or native-backend acceptance is implied.
