@@ -27,3 +27,5 @@ CI 只验证本地回归。
 英文正本：[TESTING.md](TESTING.md)。
 
 能力评分默认写临时运行目录；设置 `VMWARE_CAPABILITY_OUTPUT=/绝对路径/scores.json` 可保留结果，不再隐式改写已跟踪基线。
+
+既存TERM20秒偶发失败的[POSIX诊断入口](docs/term-timeout-diagnostic-CN.md)用于下一次本来需要的完整回归，保留原期限；不循环重跑，不增加后端验收结论。
