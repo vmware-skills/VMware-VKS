@@ -39,7 +39,7 @@ def capture_term_timeout(request, monkeypatch):
             except subprocess.TimeoutExpired:
                 OUT.mkdir(exist_ok=True)
                 self.send_signal(signal.SIGUSR1)
-                with (OUT / "stack-requests.jsonl").open("a") as f:
+                with (OUT / "stack-requests.jsonl").open("a", encoding="utf-8") as f:
                     f.write(
                         json.dumps(
                             {
@@ -85,9 +85,9 @@ def pytest_runtest_makereport(item, call):
                 "longrepr": str(report.longrepr),
                 "source_head": subprocess.check_output(
                     ["git", "rev-parse", "HEAD"], text=True
-                ).strip(),
+                , encoding="utf-8").strip(),
             },
             indent=2,
         )
         + "\n"
-    )
+    , encoding="utf-8")
